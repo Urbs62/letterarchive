@@ -624,5 +624,33 @@ function cdp(method, params = {}, sessionId) {
    })()`);
    console.log(width, '1977-11-03: both tabs, page and attachment order, two unique archive photos and zoom passed');
  }
+ await cdp('Page.navigate', {url: `http://127.0.0.1:${server.address().port}/#brev/1978-01-09`}, sessionId);
+ for (let n = 0; n < 50 && !await evaluate(`activeLetter?.id === '1978-01-09'`); n++) {
+   await new Promise(resolve => setTimeout(resolve, 100));
+ }
+ for (const width of [1280, 390]) {
+   await cdp('Emulation.setDeviceMetricsOverride', {width, height: 900, deviceScaleFactor: 1, mobile: width < 600}, sessionId);
+   await evaluate(`(async () => {
+     const check = (condition, message) => { if (!condition) throw Error(message); };
+     const original = document.querySelector('#original-panel');
+     const text = document.querySelector('#transcription-panel');
+     const [front, back, page] = activeLetter.items;
+     check(activeLetter.id === '1978-01-09' && activeLetter.senderAge === 15 &&
+       activeLetter.writtenDate === '1977-12-28' && activeLetter.postmarked === '1978-01-09', 'letter metadata');
+     document.getElementById('original-tab').click();
+     check(!original.hidden && text.hidden, 'Original tab');
+     original.querySelector('.continuous-material').open = true;
+     const scans = [...original.querySelectorAll('img')];
+     check(scans.map(scan => scan.getAttribute('src')).join() === [page.image, front.image, back.image].join(), 'page and envelope scan order');
+     await Promise.all(scans.map(scan => scan.decode()));
+     check(scans[0].naturalWidth === 1800 && scans[0].naturalHeight === 2400, 'optimized portrait scan');
+     document.getElementById('transcription-tab').click();
+     check(original.hidden && !text.hidden, 'Text tab');
+     const body = text.querySelector('.continuous-document .transcription-text');
+     check(body.textContent === page.transcription && getComputedStyle(body).whiteSpace === 'pre-wrap', 'exact page text and line breaks');
+     check(document.documentElement.scrollWidth <= innerWidth, 'no horizontal overflow');
+   })()`);
+   console.log(width, '1978-01-09: metadata, both tabs, exact text and scan order passed');
+ }
  assert.equal(await evaluate(`[...continuousReadingLetterIds].sort().join(',')==='1971-01-31,1972-12-10,1974-02-12,1974-02-19,1974-03-05,1974-08-23,1974-09-17,1975-05-29,1975-07-22,1975-08-27,1976-04-20,1976-05-xx,1976-08-07,1976-08-27,1976-09-xx,1976-11-14,1976-12-27,1976-12-30,1977-01-18,1977-03-02,1977-03-29,1977-04-03,1978-07-25,1978-09-29,1979-01-27,1980-10-19'`),true);
 });

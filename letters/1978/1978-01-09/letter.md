@@ -1,46 +1,66 @@
-# 1978-01-09
+# Metadata
 
-## Datum
-Poststämplat 9 januari 1978.
+- Datum: 1978-01-09
+- Skrivstart: 1977-12-28
+- Poststämplat: 1978-01-09
+- Typ: Brev
+- Avsändare: Urban Sandlund
+- Mottagare: Ulf Sandlund
+- Avsändarens ålder: 15 år
+- Från: Piteå
+- Till: Mölndal
+- Skrivtyp: mixed
+- Läsläge: sammanhängande
 
-Brevet påbörjades 28 december 1977 och fortsattes den 8 januari 1978. I den handskrivna fortsättningen står "77.01.08", men eftersom den följer efter den maskinskrivna delen daterad 77.12.28 är det rimligen 78.01.08.
+# Kuvert
 
-## Kuvert
+## Framsida
 
-### Framsida
-Adres­serat till:
+### Transcription
 
-Ulf Sandlund  
-Safjällsgatan 16  
+```text
+Ulf Sandlund
+Safjällsgatan 16
 431 39 MÖLNDAL
 
-Frimärke 1,10 kr.
+Piteå 9.1.78
+```
 
-Poststämplat Piteå 9.1.78.
+### Description
 
-### Baksida
-Kuvertet är rikt dekorerat. En stor bild av en halv apelsin är fastklistrad nere till vänster och runt kuvertet finns handritade gröna former.
+Kuvertets framsida är adresserad till Ulf Sandlund i Mölndal, frankerad med 1,10 kronor och poststämplad i Piteå den 9 januari 1978.
 
-Avsändare:
+## Baksida
 
-Urban Sandlund  
-Degermansgatan 3  
+### Transcription
+
+```text
+Urban Sandlund
+Degermansgatan 3
 941 00 PITEÅ
 
-Handskrivna texter:
+Gnugga och njut
+(även tillåtet för anställda vid posten)
 
-> Gnugga och njut  
-> (även tillåtet för anställda vid posten)
+Jag ber på förhand om ursäkt för detta undermåliga brev.
+```
+
+### Description
+
+Kuvertet är rikt dekorerat. En stor bild av en halv apelsin är fastklistrad nere till vänster och runt kuvertet finns handritade gröna former.
 
 Texten syftar på apelsinbilden – när man gnuggar på den börjar den lukta apelsin.
 
-På kuvertet står också:
+# Brev
 
-> Jag ber på förhand om ursäkt för detta undermåliga brev.
+## Sida 1
 
-## Transkription
+![Original](derived/page-01.webp)
 
-### 77.12.28
+### Transcription
+
+```text
+77.12.28
 
 Hej Ulf.
 
@@ -54,19 +74,22 @@ känner många miklar. Förutom Lundberg, Nyström, Boman känner jag Johansson.
 gusen) Lundström (basketspelare) Sen känner jag bara andra miklar så-
 som Andersson, Lundberg.
 
-### 78.01.08
+78.01.08
 
-Detta brev skickar jag iväg nu bara
-för att du ska veta att jag lever.
-Det här borde väl vara det näst kortaste bre-
-jag skrivit. Älskade spin var bra. Om 20 min
-ska jag se Stenmark. Efter det
-far jag och spelar landhockey.
+Detta brev skickar jag iväg nu bara för att du ska veta att jag lever.
+Det här borde väl vara det näst kortaste bre- jag skrivit. Älskade spion var bra. Om 20 min ska jag se Stenmark. Efter det far jag och spelar landhockey.
 
 Hej då från  
 Urban.S
+```
 
-## Sammanfattning
+### Description
+
+Poststämplat 9 januari 1978.
+
+Brevet påbörjades 28 december 1977 och fortsattes den 8 januari 1978. I den handskrivna fortsättningen står "77.01.08", men eftersom den följer efter den maskinskrivna delen daterad 77.12.28 är det rimligen 78.01.08.
+
+# Sammanfattning
 
 Ett ovanligt kort brev som påbörjas den 28 december 1977 men blir liggande över nyår. Urban berättar om en vardag fylld av sådant som återkommer i många av breven från den här tiden: cykelträning på rullar, schack, kompisar, bio och skidåkning på TV.
 
