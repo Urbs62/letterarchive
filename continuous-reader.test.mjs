@@ -624,7 +624,7 @@ function cdp(method, params = {}, sessionId) {
    })()`);
    console.log(width, '1977-11-03: both tabs, page and attachment order, two unique archive photos and zoom passed');
  }
- for (const date of ['1978-01-09', '1978-04-17']) {
+ for (const date of ['1978-01-09', '1978-04-17', '1978-06-12']) {
  await cdp('Page.navigate', {url: `http://127.0.0.1:${server.address().port}/#brev/${date}`}, sessionId);
  for (let n = 0; n < 50 && !await evaluate(`activeLetter?.id === '${date}'`); n++) {
    await new Promise(resolve => setTimeout(resolve, 100));
@@ -635,7 +635,11 @@ function cdp(method, params = {}, sessionId) {
      const check = (condition, message) => { if (!condition) throw Error(message); };
      const original = document.querySelector('#original-panel');
      const text = document.querySelector('#transcription-panel');
-     const [front, back, page] = activeLetter.items;
+     const [front, back, ...pages] = activeLetter.items;
+     const page = pages[0];
+     const june = activeLetter.id === '1978-06-12';
+     check(pages.length === (june ? 2 : 1), 'page count');
+     if (june) check(activeLetter.writtenDate === '1978-06-06', 'June writing date');
      check(activeLetter.id === '${date}' && activeLetter.senderAge === 15 &&
        activeLetter.postmarked === '${date}', 'letter metadata');
      if (activeLetter.id === '1978-01-09') check(activeLetter.writtenDate === '1977-12-28', 'writing date');
@@ -643,16 +647,24 @@ function cdp(method, params = {}, sessionId) {
      check(!original.hidden && text.hidden, 'Original tab');
      original.querySelector('.continuous-material').open = true;
      const scans = [...original.querySelectorAll('img')];
-     check(scans.map(scan => scan.getAttribute('src')).join() === [page.image, front.image, back.image].join(), 'page and envelope scan order');
+     check(scans.map(scan => scan.getAttribute('src')).join() === [...pages, front, back].map(item => item.image).join(), 'page and envelope scan order');
      await Promise.all(scans.map(scan => scan.decode()));
-     check(scans[0].naturalWidth === 1800 && scans[0].naturalHeight === 2400, 'optimized portrait scan');
+     pages.forEach((item, i) => {
+       check(scans[i].naturalWidth === 1800 && scans[i].naturalHeight === 2400, 'optimized portrait scan');
+       if (june) check(item.page === i + 1 && item.image.endsWith('/derived/page-0' + (i + 1) + '.webp'), 'June scan order');
+     });
      document.getElementById('transcription-tab').click();
      check(original.hidden && !text.hidden, 'Text tab');
-     const body = text.querySelector('.continuous-document .transcription-text');
-     check(body.textContent === page.transcription && getComputedStyle(body).whiteSpace === 'pre-wrap', 'exact page text and line breaks');
+     const bodies = text.querySelectorAll('.continuous-document .transcription-text');
+     const body = bodies[0];
+     check(bodies.length === pages.length && pages.every((item, i) =>
+       bodies[i].textContent === item.transcription && getComputedStyle(bodies[i]).whiteSpace === 'pre-wrap'), 'exact page text and line breaks');
+     if (june) check(pages.every((item, i) => item.transcription.split('\\n').length === [29, 6][i]), 'June line breaks');
      if (activeLetter.id === '1978-04-17') {
        check(body.innerText === page.transcription && body.textContent.length === 1881 &&
          body.textContent.split('\\n').length === 44, 'reviewed margins and line breaks');
+     }
+     if (june || activeLetter.id === '1978-04-17') {
        const material = text.querySelector('.continuous-material');
        material.open = true;
        const sides = material.querySelectorAll('.transcription-text');
