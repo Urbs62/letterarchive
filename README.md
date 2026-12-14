@@ -254,6 +254,75 @@ Typ: Arkivfynd
 
 # Karta
 
+## Skrivskyddad integritetskontroll
+
+Kör från projektroten före en planerad import eller modernisering.
+Använd `--id` för en enskild post och `--all` för hela arkivet.
+
+```sh
+node archive-integrity.mjs --help
+node archive-integrity.mjs --id 1978-04-17
+node archive-integrity.mjs --all
+```
+
+Verktyget använder importerns `discoverSources` och `readSource`. Det jämför
+det serialiserbara resultatet i minnet med `letters.json` och skriver bara
+till terminalen. Det kör ingen import och är fristående från importern.
+Rapporten innehåller hela fältvärden, även personuppgifter. Radbrytningar
+visas som `\n` eller `\r\n`. `(saknas)` skiljer ett utelämnat fält från tom text.
+
+**BEFINTLIG** gäller dagens arkiv. **ÅTERIMPORT** visar vad Markdown-tolken
+skulle producera, även om importen senare skulle stoppas av exempelvis
+ett tomt ID eller en saknad bild. Jämför båda källorna med originalet vid
+osäkerhet. Ingen av källorna ges automatiskt företräde.
+
+| Nivå | Betydelse |
+|---|---|
+| KRITISK | Risk för förlust, exempelvis ett tömt textfält, en saknad bild eller flera sidor som hamnar i samma fält. |
+| VIKTIG | Ändrat innehåll, metadata, ordning eller struktur som behöver granskas. |
+| OBSERVATION | Formatering, äldre representation eller dokumenterat specialfall. Kontrollera även avsiktliga mellanrum. |
+| GODKÄND | Inga fynd inom de utförda kontrollerna. |
+
+Varje post räknas en gång på sin högsta nivå. Kategorierna visar både
+antal berörda ID och antal enskilda fynd. Samma ID kan ingå i flera kategorier.
+Slutkod 0 betyder att kontrollen genomfördes, även om den gav fynd.
+Felaktiga argument, okänt ID och körfel ger slutkod 1.
+
+### Omfattning och begränsningar
+
+- Källor matchas via arkivmappen. Hela körningen letar även efter källor
+  utan registrerad post. Bilder matchas först på sökväg, därefter på en
+  entydig kombination av typ, sida och etikett. Granska byten av både
+  filnamn och etikett manuellt.
+- Tomma fält kan betyda att text flyttats. Verktyget kan inte avgöra om
+  informationen finns kvar under andra rubriker i rå Markdown. Jämförelsen
+  känner igen blanksteg, radslut och vissa citat-, fetstils- och
+  överstrykningsmarkeringar. Den avgör inte vilka tecken som är historiskt riktiga.
+- Bildkontrollen verifierar filer och referenser, inklusive äldre fasta
+  fotosökvägar i `app.js`. Den avkodar inte bilder, granskar inte motiv eller
+  bildkvalitet och inventerar inte orefererade filer.
+- Urbans ålder räknas från 1962-11-13 utifrån säker poststämpel eller
+  arkivdatum. Känd månad räcker utom i november. Osäkra datum och
+  dokumenterade undantag kräver bedömning. Arkivfyndens sorteringsankare
+  jämförs separat från datumtexten.
+- Testerna använder arkivläget 2026-12-14 som referens. Uppdatera
+  förväntningarna när en avvikelse åtgärdats eller nya poster tillkommit.
+
+Kör testerna med Node 24 och läsrättighet i projektet utan filskrivning.
+
+```sh
+node --permission --allow-fs-read=. --test --test-isolation=none archive-integrity.test.mjs archive-markdown.test.mjs
+```
+
+### Jämförelse med integritetsrapporten 2026-12-14
+
+På rapportens 66 poster gav kontrollen 19 kritiska, 15 viktiga, 15 med
+observationer och 17 godkända. Alla sju manuellt prioriterade riskposter
+ingår i de 19. Även enstaka tömda fält och uteblivna bildfiler i det
+planerade resultatet får kritisk nivå, oavsett om informationen kan
+återfinnas på annan plats. 24 objekt var helt identiska vid jämförelsen.
+Även identiska objekt kan ha befintliga fel eller dokumenterade specialfall.
+
 ## Översikt
 
 Text på första bilden.
