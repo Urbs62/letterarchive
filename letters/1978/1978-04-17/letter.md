@@ -1,17 +1,23 @@
 # Metadata
 
 - Datum: 1978-04-17
-- Typ: Brev
-- Avsändare: Urban
-- Mottagare: Ulf
-- Avsändarens ålder: 15 år
 - Poststämplat: 1978-04-17
-- Ort: Piteå
+- Typ: Brev
+- Avsändare: Urban Sandlund
+- Mottagare: Ulf Sandlund
+- Avsändarens ålder: 15 år
+- Från: Piteå
+- Till: Mölndal
+- Skrivtyp: typewritten
+- Läsläge: sammanhängande
 
 # Kuvert
 
 ## Framsida
 
+### Transcription
+
+```text
 Avsändare:
 
 Urban Sandlund  
@@ -29,42 +35,96 @@ Safjällsgatan 16
 **Grattis!!!**
 
 Vid avsändaradressen finns texten:
-
 **Norskt frimärke**
-
 med en pil mot en kork med ett ritat ansikte, fasttejpad på kuvertet som ett skämtsamt ”frimärke”.
 
 Fyra svenska frimärken à 1,30 kr sitter på kuvertet.
+```
 
 ## Baksida
 
+### Transcription
+
+```text
 Överst till vänster står:
 
 **Filmrullar i nästa brev**
-
 I övre delen finns en liten teckning av en person med luva. En pil mot personen har texten:
 
 **Norrlänning**
-
 Personen säger i en pratbubbla:
-
 **Vi flyt int  
 vi sim**
 
 I mitten finns en pratbubbla:
-
 **Gratis? nej.  
 Grattis? ja.**
 
 En svagt skriven blyertstext lyder:
-
-**Att jag skriver sjuka grejer  
-beror nog på att jag slutat köpa  
-MAD.**
+**Att jag skriver sjuka grejer beror nog på att jag slutat köpa MAD.**
 
 Till höger finns en teckning som förefaller föreställa Tarzan som svingar sig i lianer men faller. Texten lyder:
-
 **Vem faan har klippt av lianen**
+```
+
+# Brev
+
+## Sida 1
+
+![Original](derived/page-01.webp)
+
+### Transcription
+
+```text
+Hej
+
+78.04.17.
+
+Grattis till både namnsdag och födelsedag i efterskott.Visste
+att du hade namnsdag den 11 före jag for till Danmark.Men sen
+när man kommer till de syndiges land så glömmer man så lätt.I
+Danmark var vädret fint.Det där skrev jag bara för att margi-
+nalen skulle bli jämn.Det kanske går bättre för mej som tyvä-
+rr inte har någon klantig syrra som förstör marginalen helt,i
+stället har jag smurfen Klasse som sitter och hånflinar åt vi
+som sitter och skriver.(Bry dej inte om att meningarna blir i
+stället för normala ganska konstiga.Nu gör jag allt för denna
+marginal.) Anita är ju i Svartbyn nu så jag har faktiskt inte
+någon idiotisk (det var visst klantig) syrra.Tråkigt det här
+med att vi missade varann i Göteborg.Jag menar att JAG inte
+fick några mackor.Nu fick jag sitta där med mina bananer som
+nån annan simpel apa.Dessutom var det väl inte roligt för
+dej att gå från festen.Vin,sång och kvinnor har jag hört att
+du inte gärna avstår ifrån.Jag förstår mycket väl att Cata-
+rina fick skjutsa dej.Där kom nog förklaringen på att ni inte
+såg oss.Nej,allvarligt talat, så träffade vi på ett par
+snälla och trevliga Göteborgare som jobbade där.Vi visste att
+vi skulle till perrongen på andra sidan spåret så vi frågade
+Dom där jobbarna om dom kunde skicka över ett par vagnar.Dom
+frågade oss vilken bana vi skulle till och när vi sadet så
+sa dom att vi fick gå över.På äkta Göteborgska.
+"Men harrejävlar pöjkar,inte ska ni bära ihjäl er.Hoppa över
+här så tar vi emot.Men harrejävlar så tunga väskor,vad kan det
+vara i dom."Vi pratade med dom lite.Dom var ena trevliga Göte-
+börgare.Nog om dettttttta.Nu ska jag göra klart ditt paket.
+
+Hejdå
+
+Urban
+
+P.S.Jag kan ju gratta Birgitta också.Grattis.
+
+[Långa maskinskrivna rader med bokstäverna ä, å och d.]
+
+Slå det om du kan.Jag tror
+jag ska gå över till denna
+form av brevskrivning.Mycket
+lätt att hålla marginalen.
+```
+
+### Description
+
+Maskinskriven brevsida med handskrivna anteckningar i högermarginalen. Ordet ”strunt” är upprepat flera gånger. Nederst finns långa rader av upprepade bokstäver som en del av brevets marginalskämt.
 
 # Sammanfattning
 
