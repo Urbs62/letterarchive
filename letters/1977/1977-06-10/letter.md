@@ -8,7 +8,7 @@
 - Typ: Brev
 - Avsändare: Urban Sandlund
 - Mottagare: Ulf Sandlund
-- Avsändarens ålder: 15 år
+- Avsändarens ålder: 14 år
 - Skrivtyp: handwritten
 - Läsläge: sammanhängande
 

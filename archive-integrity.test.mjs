@@ -28,12 +28,17 @@ test("hela arkivet läses utan ändring av källor, JSON eller bilder", async t 
   assert.equal(results.length, 66);
   assert.deepEqual(["letter","postcard","artifact"].map(k => results.filter(x => x.type === k).length), [43,16,7]);
   assert.ok(results.every(x => !x.findings.some(f => f.category === "Källa")));
-  await t.test("1976-10-29 texten samlas på sida 1 och fyra sidor töms", () => {
-    const pages = get("1976-10-29").filter(f => f.category === "Transkription" && f.field.includes("page-"));
-    assert.equal(pages.length, 5);
-    assert.ok(pages[0].planned.length > pages[0].existing.length);
-    assert.ok(pages.slice(1).every(f => f.level === "KRITISK" && !f.planned && f.existing));
-    assert.ok(get("1976-10-29").some(f => f.category === "Sidindelning"));
+  await t.test("1976-10-29 godkänns och ett nytt bortfall av sidindelningen upptäcks", async () => {
+    assert.deepEqual(get("1976-10-29"), []);
+    const { letters } = JSON.parse(await readFile("letters.json", "utf8"));
+    const letter = letters.find(x => x.id === "1976-10-29");
+    const broken = structuredClone(letter);
+    const pages = broken.items.filter(x => x.type === "page");
+    pages[0].transcription = pages.map(x => x.transcription).join("\n");
+    for (const page of pages.slice(1)) page.transcription = "";
+    const risks = compareEntry(letter, broken, letter.folder + "letter.md");
+    assert.equal(risks.filter(f => f.category === "Transkription" && !f.planned && f.level === "KRITISK").length, 4);
+    assert.ok(risks.some(f => f.category === "Sidindelning"));
   });
   for (const [id, from, to, missing] of [
     ["1974-08-23",8,3,"page-03.jpg"],
@@ -52,8 +57,14 @@ test("hela arkivet läses utan ändring av källor, JSON eller bilder", async t 
     assert.equal(files.length, 2);
     assert.ok(files.every(f => f.phase === "ÅTERIMPORT" && f.planned.includes("postcard-")));
   });
-  await t.test("1977-06-10 har fel ålder redan i arkivet", () => {
-    assert.ok(get("1977-06-10").some(f => f.phase === "BEFINTLIG" && f.existing === 15 && f.planned === 15 && f.risk.includes("14 år")));
+  await t.test("1977-06-10 godkänns med 14 år och det tidigare felet upptäcks", async () => {
+    const { letters } = JSON.parse(await readFile("letters.json", "utf8"));
+    const letter = letters.find(x => x.id === "1977-06-10");
+    assert.equal(letter.senderAge, 14);
+    assert.deepEqual(get(letter.id), []);
+    const previous = { ...letter, senderAge: 15 };
+    assert.ok(compareEntry(previous, previous, letter.folder + "letter.md").some(f =>
+      f.phase === "BEFINTLIG" && f.category === "Ålder" && f.risk.includes("14 år")));
     assert.ok(get("1976-11-14").some(f => f.category === "Ålder" && f.level === "OBSERVATION"));
   });
   await t.test("sorteringsankare och historisk datering redovisas", () => {

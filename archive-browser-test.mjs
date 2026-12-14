@@ -177,7 +177,7 @@ function cdp(method, params = {}, sessionId) {
     check(card && card.textContent.includes('Efter 1977-04-08'), 'artifact card and date');
     check(card.closest('.year-group').querySelector('h2').textContent === '1977', 'artifact grouped in 1977');
     check(!card.querySelector('time').hasAttribute('datetime'), 'no invented exact datetime');
-    for (const [id, kind] of [['1976-10-29', 'letter'], ['1977-04-09', 'postcard'], ['1977-unknown-intelligenstest', 'artifact'], ['1978-08-16-korsordsfacit', 'artifact'], ['1974-after-eurovision-abba', 'artifact']]) {
+    for (const [id, kind] of [['1978-09-25', 'letter'], ['1977-04-09', 'postcard'], ['1977-unknown-intelligenstest', 'artifact'], ['1978-08-16-korsordsfacit', 'artifact'], ['1974-after-eurovision-abba', 'artifact']]) {
       history.replaceState(null, '', '#brev/' + id);
       handleRoute();
       check(activeLetter.type === kind, id + ' type and route');
@@ -330,5 +330,57 @@ function cdp(method, params = {}, sessionId) {
     await cdp('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 }, sessionId);
     await checkSinglePageReader(width, '1977-05-09', '1977-05-07');
     await checkSinglePageReader(width, '1977-06-10', '1977-06-06');
+    await evaluate(`(async () => {
+      const check = (v, message) => { if (!v) throw Error(message); };
+      const letter = letters.find(x => x.id === '1976-10-29');
+      renderLetter(letter);
+      const view = document.querySelector('.continuous-reading');
+      const original = view.querySelector('#original-panel');
+      const text = view.querySelector('#transcription-panel');
+      const [front, back, ...pages] = letter.items;
+      const order = [...pages, front, back];
+      view.querySelector('#original-tab').click();
+      check(!original.hidden && text.hidden, 'Original');
+      original.querySelector('.continuous-material').open = true;
+      const scans = [...original.querySelectorAll('.original-frame img')];
+      check(scans.length === 7, 'seven scans');
+      await Promise.all(scans.map(img => img.decode()));
+      scans.forEach((img, i) => {
+        check(img.getAttribute('src') === order[i].image, 'image order ' + i);
+        if (i < 5) check(img.naturalWidth === 1800 && img.naturalHeight === 2400, 'WebP dimensions');
+      });
+      check(document.documentElement.scrollWidth <= innerWidth, 'original fits');
+      view.querySelector('#transcription-tab').click();
+      check(original.hidden && !text.hidden, 'Text');
+      text.querySelector('.continuous-material').open = true;
+      const blocks = [...text.querySelectorAll('.continuous-text-page')];
+      check(blocks.length === 7, 'five pages and two card sides');
+      blocks.forEach((block, i) => {
+        check(block.querySelector('h2').textContent === order[i].label, 'label ' + i);
+        const body = block.querySelector('.transcription-text');
+        check(body.textContent === order[i].transcription && getComputedStyle(body).whiteSpace === 'pre-wrap', 'exact text ' + i);
+        if (i >= 5) check(block.querySelector('.item-description p').textContent === order[i].description, 'description');
+      });
+      const art = [...blocks[2].querySelectorAll('.continuous-spatial')];
+      check(art.length === 2 && art.every(x => getComputedStyle(x).whiteSpace === 'pre' &&
+        getComputedStyle(x).overflowX === 'auto' && getComputedStyle(x).fontFamily.includes('monospace')), 'X layout');
+      const notice = view.querySelector(':scope > .letter-additional-section');
+      check(notice.offsetHeight && notice.querySelector('p').textContent === sectionPlainText(letter.sections[0].content), 'date and envelope note');
+      const notes = [...view.querySelectorAll(':scope > details.letter-summary')];
+      const titles = ['Sammanfattning','Iakttagelser','Personer','Platser','Tidsdokument','Humor och berättarteknik','Språk','Reflektion'];
+      check(notes.length === titles.length, 'all sections');
+      notes.forEach((note,i) => {
+        const title = titles[i];
+        check(note.querySelector('.letter-collapsible-heading').textContent === title, 'order ' + title);
+        check(text.compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING, 'after reader');
+        note.querySelector('summary').click();
+        const content = note.querySelector('.letter-collapsible-content');
+        const expected = letter.sections.find(x => x.title === title).content;
+        check(note.open && content.offsetHeight && sectionPlainText(content.textContent) === sectionPlainText(expected), title);
+      });
+      check(notes[2].querySelector('strong') && notes[4].querySelector('strong'), 'emphasis');
+      check(document.documentElement.scrollWidth <= innerWidth, 'text and analyses fit');
+    })()`);
+    console.log('1976-10-29 both tabs, seven images, X layout and eight analyses passed at', width);
   }
 });

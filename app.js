@@ -627,6 +627,16 @@ function appendAdditionalSections(view, letter) {
     const section = isOpenStructuralSectionTitle(archiveSection.title)
       ? createOpenAdditionalSection(archiveSection.title, archiveSection.content, index)
       : createCollapsibleSection(archiveSection.title, archiveSection.content);
+    if (letter.id === "1976-10-29" && archiveSection.title !== "Arkivnotis" && archiveSection.content.includes("**")) {
+      const paragraph = section.querySelector("p");
+      const parts = archiveSection.content.split(/\*\*([^*\n]+)\*\*/g);
+      paragraph.replaceChildren(...parts.map((part, i) => {
+        if (i % 2 === 0) return document.createTextNode(part);
+        const strong = document.createElement("strong");
+        strong.textContent = part;
+        return strong;
+      }));
+    }
     if (letter.readerLayout === "continuous" && archiveSection.title === "Arkivnotis") {
       view.querySelector(".letter-heading").after(section);
     } else {
@@ -671,6 +681,25 @@ function renderContinuousLetter(letter, view) {
     const transcription = document.createElement("section");
     transcription.className = "continuous-text-page";
     updateTranscription(item, transcription);
+    if (letter.id === "1976-10-29" && item.type === "page") {
+      // Keep indented lines and the X drawing intact without widening the prose.
+      const body = transcription.querySelector(".transcription-text");
+      const source = body.textContent;
+      const positioned = /^(?: {10,}\S[^\n]*|X[X ]+)(?:\n(?: {10,}\S[^\n]*|X[X ]+))*/gm;
+      const nodes = [];
+      let end = 0;
+      for (const match of source.matchAll(positioned)) {
+        const block = document.createElement("span");
+        block.className = "continuous-recipe continuous-spatial";
+        block.tabIndex = 0;
+        block.setAttribute("role", "region");
+        block.setAttribute("aria-label", item.label + ", bevarad uppställning");
+        block.textContent = match[0];
+        nodes.push(document.createTextNode(source.slice(end, match.index)), block);
+        end = match.index + match[0].length;
+      }
+      if (nodes.length) body.replaceChildren(...nodes, document.createTextNode(source.slice(end)));
+    }
     if (letter.id === "1979-01-27") {
       // Preserve every reviewed line; fixed-width listings scroll locally.
       transcription.querySelectorAll(".transcription-text").forEach(text => {
@@ -811,7 +840,7 @@ function renderContinuousLetter(letter, view) {
       const section = document.createElement("details");
       section.className = "continuous-material";
       const summary = document.createElement("summary");
-      summary.textContent = "Kuvert och övrigt material";
+      summary.textContent = letter.id === "1976-10-29" ? "Vykort med monterat kuvert" : "Kuvert och övrigt material";
       section.append(summary);
       return section;
     };
@@ -819,6 +848,10 @@ function renderContinuousLetter(letter, view) {
     const textMaterial = makeMaterial();
     textMaterial.classList.add("transcription-page");
     otherItems.forEach(item => appendItem(item, originalMaterial, textMaterial));
+    if (letter.id === "1976-10-29") {
+      const card = letter.sections.find(section => section.title === "Vykort");
+      if (card) textMaterial.append(createCollapsibleSection("Utförlig beskrivning av vykortet", card.content));
+    }
     view.querySelector("#original-panel").append(originalMaterial);
     view.querySelector("#transcription-panel").append(textMaterial);
   }

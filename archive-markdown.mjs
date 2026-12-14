@@ -155,7 +155,7 @@ function parseLetter(markdown, folder, attachmentImages = [], documentImages = [
       if (itemSection) {
         items.push({
           type,
-          label,
+          label: section(itemSection.content, "Label", "###") || label,
           image: `${folder}${discoveredImage(image, documentImages)}`,
           ...itemContent(envelopeSection.content, itemSection.heading)
         });
