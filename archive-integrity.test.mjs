@@ -72,7 +72,7 @@ test("hela arkivet läses utan ändring av källor, JSON eller bilder", async t 
     assert.ok(get("1977-skyltsöndag-farmor-hälsning").some(f => f.field === "sortDate" && f.level === "OBSERVATION"));
     assert.ok(get("1977-03-29").some(f => f.field === "id" && f.planned === "1977-03-12"));
   });
-  for (const id of ["1978-04-17","1978-06-12"]) await t.test(id + " godkänns även separat", async () => {
+  for (const id of ["1978-04-17","1978-06-12","1978-08-24"]) await t.test(id + " godkänns även separat", async () => {
     assert.deepEqual(get(id), []);
     const single = await audit(id);
     assert.equal(single.length, 1);
@@ -85,6 +85,22 @@ test("hela arkivet läses utan ändring av källor, JSON eller bilder", async t 
   assert.match(output.join("\n"), /1978-04-17  GODKÄND/);
   assert.ok(output.includes("Kategori | Berörda ID | Fynd"));
   assert.equal(await fingerprint(), before);
+});
+
+test("1978-08-24 bevarar arbetskopians texter och upptäcker förlorade bilageiakttagelser", async () => {
+  const { letters } = JSON.parse(await readFile("letters.json", "utf8"));
+  const letter = letters.find(l => l.id === "1978-08-24");
+  const digest = value => createHash("sha256").update(JSON.stringify(value)).digest("hex");
+  assert.equal(digest(letter.items.map(i => i.transcription)),
+    "20f3cce2f58d41ce3456cbc7342d3fec31302a959b70ba49cbba429841cdd042");
+  assert.equal(digest(letter.items.map(i => [i.description, i.observation])),
+    "b1bca495f03254e6d10bbc0f10c65fe973c939bb741a9a2eacf672908e08d873");
+  assert.equal(digest(letter.sections.slice(-5)),
+    "a8a083c46c993073139cdcbe3f0e9742a1e965418b5674fb5e52d6cbc91fdd81");
+  const broken = structuredClone(letter);
+  for (const item of broken.items) delete item.observation;
+  const findings = compareEntry(letter, broken, letter.folder + "letter.md");
+  assert.equal(findings.filter(f => f.field.endsWith(".observation")).length, 2);
 });
 
 const entry = { id:"x", type:"letter", date:"1977-11-13", from:"Urban", senderAge:15,

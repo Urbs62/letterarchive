@@ -105,8 +105,8 @@ function compareImages(before, after, group, add) {
       add(!b ? "KRITISK" : "VIKTIG", category, field, a?.image, b?.image,
         !b ? "Bildobjektet utgår." : "Ny eller ändrad bildreferens. Kontrollera originalet.");
     }
-    for (const k of ["transcription", "description", "transcriptionNote", "caption", "title"]) {
-      const kind = {transcription: "Transkription", description: "Beskrivning", transcriptionNote: "Läsanmärkning",
+    for (const k of ["transcription", "description", "observation", "transcriptionNote", "caption", "title"]) {
+      const kind = {transcription: "Transkription", description: "Beskrivning", observation: "Iakttagelse", transcriptionNote: "Läsanmärkning",
         caption: "Arkivfoton", title: "Bildtitel"}[k];
       textDiff(add, kind, field + "." + k, a?.[k], b?.[k]);
     }

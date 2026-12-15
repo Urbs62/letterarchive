@@ -624,7 +624,7 @@ function cdp(method, params = {}, sessionId) {
    })()`);
    console.log(width, '1977-11-03: both tabs, page and attachment order, two unique archive photos and zoom passed');
  }
- for (const date of ['1978-01-09', '1978-04-17', '1978-06-12']) {
+ for (const date of ['1978-01-09', '1978-04-17', '1978-06-12', '1978-08-24']) {
  await cdp('Page.navigate', {url: `http://127.0.0.1:${server.address().port}/#brev/${date}`}, sessionId);
  for (let n = 0; n < 50 && !await evaluate(`activeLetter?.id === '${date}'`); n++) {
    await new Promise(resolve => setTimeout(resolve, 100));
@@ -635,10 +635,13 @@ function cdp(method, params = {}, sessionId) {
      const check = (condition, message) => { if (!condition) throw Error(message); };
      const original = document.querySelector('#original-panel');
      const text = document.querySelector('#transcription-panel');
-     const [front, back, ...pages] = activeLetter.items;
+     const [front, back] = activeLetter.items;
+     const pages = activeLetter.items.filter(item => item.type === 'page');
+     const attachments = activeLetter.items.filter(item => item.type === 'attachment');
+     const august = activeLetter.id === '1978-08-24';
      const page = pages[0];
      const june = activeLetter.id === '1978-06-12';
-     check(pages.length === (june ? 2 : 1), 'page count');
+     check(pages.length === (august ? 5 : june ? 2 : 1), 'page count');
      if (june) check(activeLetter.writtenDate === '1978-06-06', 'June writing date');
      check(activeLetter.id === '${date}' && activeLetter.senderAge === 15 &&
        activeLetter.postmarked === '${date}', 'letter metadata');
@@ -647,7 +650,7 @@ function cdp(method, params = {}, sessionId) {
      check(!original.hidden && text.hidden, 'Original tab');
      original.querySelector('.continuous-material').open = true;
      const scans = [...original.querySelectorAll('img')];
-     check(scans.map(scan => scan.getAttribute('src')).join() === [...pages, front, back].map(item => item.image).join(), 'page and envelope scan order');
+     check(scans.map(scan => scan.getAttribute('src')).join() === [...pages, front, back, ...attachments].map(item => item.image).join(), 'scan order');
      await Promise.all(scans.map(scan => scan.decode()));
      pages.forEach((item, i) => {
        check(scans[i].naturalWidth === 1800 && scans[i].naturalHeight === 2400, 'optimized portrait scan');
@@ -664,7 +667,25 @@ function cdp(method, params = {}, sessionId) {
        check(body.innerText === page.transcription && body.textContent.length === 1881 &&
          body.textContent.split('\\n').length === 44, 'reviewed margins and line breaks');
      }
-     if (june || activeLetter.id === '1978-04-17') {
+     if (august) {
+       check(activeLetter.writtenDate === '1978-08-16' && activeLetter.writingType === 'handwritten', 'August metadata');
+       check(attachments.length === 2 && scans.length === 9, 'complete labyrinth game');
+       check(pages.every((p,i) => p.transcription.split('\\n').length === [19,22,11,17,16][i]), 'August line breaks');
+       const descriptions = text.querySelectorAll('.continuous-material .item-description');
+       [front, back, ...attachments].forEach((item,i) => {
+         const paragraphs = descriptions[i].querySelectorAll('p');
+         check(paragraphs[0].textContent === item.description, 'exact description');
+         if (i >= 2) check(item.observation && paragraphs[1].textContent === item.observation, 'individual observation');
+       });
+       const sections = [...document.querySelectorAll('.letter-view .letter-collapsible-section')];
+       check(sections.map(s => s.querySelector('.letter-collapsible-heading').textContent).join() === 'Sammanfattning,Personer,Djur,Iakttagelser,Platser', 'analysis order');
+       sections.forEach((s,i) => {
+         s.open = true;
+         const content = activeLetter.sections.slice(-5)[i].content;
+         check(s.querySelector('p').textContent === content.replaceAll('**','') && s.querySelectorAll('strong').length === (content.split('**').length - 1) / 2, 'analysis text and emphasis');
+       });
+     }
+     if (august || june || activeLetter.id === '1978-04-17') {
        const material = text.querySelector('.continuous-material');
        material.open = true;
        const sides = material.querySelectorAll('.transcription-text');

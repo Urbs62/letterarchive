@@ -64,9 +64,11 @@ function itemContent(markdown, heading) {
   };
   const transcription = section(block, "Transcription", "###") || labelled(["Transkription", "Transcription"]);
   const description = section(block, "Description", "###") || labelled(["Beskrivning", "Description"]);
+  const observation = section(block, "Observation", "###");
   return {
     transcription: transcription.match(/^```(?:text)?\n([\s\S]*?)\n```$/)?.[1] ?? (transcription || (description ? "" : block.replace(/^###\s+.*$/gim, "").trim())),
-    description
+    description,
+    ...(observation ? { observation } : {})
   };
 }
 

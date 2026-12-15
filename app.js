@@ -505,6 +505,13 @@ function updateTranscription(item, article = app.querySelector(".transcription-p
     const description = document.createElement("p");
     description.textContent = item.description;
     descriptionSection.append(descriptionHeading, description);
+    if (item.observation) {
+      const heading = document.createElement("h3");
+      heading.textContent = "Iakttagelse";
+      const observation = document.createElement("p");
+      observation.textContent = item.observation;
+      descriptionSection.append(heading, observation);
+    }
     article.append(descriptionSection);
   }
 
@@ -627,7 +634,7 @@ function appendAdditionalSections(view, letter) {
     const section = isOpenStructuralSectionTitle(archiveSection.title)
       ? createOpenAdditionalSection(archiveSection.title, archiveSection.content, index)
       : createCollapsibleSection(archiveSection.title, archiveSection.content);
-    if (letter.id === "1976-10-29" && archiveSection.title !== "Arkivnotis" && archiveSection.content.includes("**")) {
+    if (["1976-10-29", "1978-08-24"].includes(letter.id) && archiveSection.title !== "Arkivnotis" && archiveSection.content.includes("**")) {
       const paragraph = section.querySelector("p");
       const parts = archiveSection.content.split(/\*\*([^*\n]+)\*\*/g);
       paragraph.replaceChildren(...parts.map((part, i) => {
