@@ -57,7 +57,7 @@ function cdp(method, params = {}, sessionId) {
  for(let n=0;n<50&&!await evaluate(`!!document.querySelector('.continuous-reading')`);n++)await new Promise(r=>setTimeout(r,100));
  for(const width of [1280,390,320]) {
  await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600},sessionId);
- for(const id of ['1978-07-25','1975-08-27','1974-09-17','1972-12-10','1971-01-31','1974-02-12','1974-02-19','1978-09-29','1974-03-05','1974-08-23','1975-05-29','1980-10-19','1975-07-22','1976-04-20','1976-05-xx','1976-08-07','1976-08-27','1976-09-xx','1977-03-29','1976-11-14','1976-12-27','1976-12-30','1977-01-18','1977-03-02']) {
+ for(const id of ['1978-09-25','1978-07-25','1975-08-27','1974-09-17','1972-12-10','1971-01-31','1974-02-12','1974-02-19','1978-09-29','1974-03-05','1974-08-23','1975-05-29','1980-10-19','1975-07-22','1976-04-20','1976-05-xx','1976-08-07','1976-08-27','1976-09-xx','1977-03-29','1976-11-14','1976-12-27','1976-12-30','1977-01-18','1977-03-02']) {
  console.log(width,id,await evaluate(`(async()=>{
  const l=letters.find(l=>l.id==='${id}'),before=JSON.stringify(l);renderLetter(l);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
  const check=(v,m)=>{if(!v)throw Error(m)};
@@ -79,6 +79,22 @@ function cdp(method, params = {}, sessionId) {
  check([...document.querySelectorAll('.continuous-document .continuous-paragraph:not(.continuous-positioned)')].every(p=>getComputedStyle(p).whiteSpace==='normal'),'prose reflows');
  const descriptions=[...document.querySelectorAll('.continuous-document .item-description p')];check(JSON.stringify(descriptions.map(p=>p.textContent))===JSON.stringify(pages.filter(p=>p.description).map(p=>p.description)),'exact illustration descriptions');
  headings[headings.length-1].scrollIntoView({behavior:'instant',block:'center'});const y=scrollY;moveImage(1);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));check(Math.abs(scrollY-y)<2,'stable reading scroll');
+ if(l.id==='1978-09-25') {
+   check(pages.length===5 && frames.every(f=>f.querySelector('img').naturalWidth===1800),'five optimized originals');
+   check([...document.querySelectorAll('.continuous-document .transcription-text')].every(t=>getComputedStyle(t).whiteSpace==='pre-wrap'),'preserved layout');
+   const extras=l.items.filter(i=>i.type!=='page');
+   const material=document.querySelector('#transcription-panel .continuous-material');
+   material.open=true;
+   check(material.textContent.includes('Dyster? Vem?') && material.textContent.includes('Tändsticksaskar'),'photo and attachments');
+   check(document.documentElement.scrollWidth<=innerWidth,'expanded text fits');
+   document.querySelector('#original-tab').click();
+   const scans=document.querySelector('#original-panel .continuous-material');
+   scans.open=true;
+   const images=[...scans.querySelectorAll('img')];
+   await Promise.all(images.map(i=>i.decode()));
+   check(images.length===4 && images.every((i,n)=>i.getAttribute('src')===extras[n].image),'envelopes and attachments in order');
+   check(document.documentElement.scrollWidth<=innerWidth,'expanded originals fit');
+ }
  if(l.id==='1976-11-14') {
    check(pages.length===4&&frames.length===4,'four originals only');
    check([...document.querySelectorAll('.continuous-document .transcription-text')].every(p=>getComputedStyle(p).whiteSpace==='pre-wrap'),'manual line breaks preserved');
@@ -501,7 +517,7 @@ function cdp(method, params = {}, sessionId) {
  }
  }
  assert.equal(await evaluate(`(async()=>{renderLetter(letters.find(l=>l.id==='1976-12-30'));document.querySelector('.letter-view a[href="#brev/1976-unknown-canned-heat-puzzle"]').click();await new Promise(r=>setTimeout(r,100));return activeLetter.id==='1976-unknown-canned-heat-puzzle'&&!!document.querySelector('.letter-view')})()`),true);
- assert.equal(await evaluate(`renderLetter(letters.find(l=>l.id==='1978-09-25'));document.querySelector('.next-image').click();activeImageIndex===1&&!document.querySelector('.continuous-reading')`),true);
+ assert.equal(await evaluate(`renderLetter(letters.find(l=>l.id==='1980-12-29'));document.querySelector('.next-image').click();activeImageIndex===1&&!document.querySelector('.continuous-reading')`),true);
  await cdp('Page.navigate', {url: `http://127.0.0.1:${server.address().port}/#brev/1977-04-04`}, sessionId);
  for (let n = 0; n < 50 && !await evaluate(`activeLetter?.id === '1977-06-30'`); n++) {
    await new Promise(resolve => setTimeout(resolve, 100));

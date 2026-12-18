@@ -1,6 +1,9 @@
 Datum: 1978-09-25
 Poststämplat: Okänt
 Typ: Brev
+Skrivstart: 1978-09-20
+Skrivtyp: mixed
+Läsläge: sammanhängande
 Avsändare: Urban Sandlund
 Mottagare: Ulf Sandlund
 Urbans ålder: 15 år
@@ -55,6 +58,8 @@ Runt fotografiet finns även två korta absurda historier samt ytterligare hands
 
 ## Sida 1
 
+![Original](derived/page-01.webp)
+
 **Transkription:**
 
 Piteå 78-09-20
@@ -105,6 +110,8 @@ Hälsningar Birgitta som nog behöver lite sömn just nu, men som inte
 lär gå hem. Men jag ska faktiskt avlägsna mig snart. sov gott.
 
 ## Sida 2
+
+![Original](derived/page-02.webp)
 
 **Transkription:**
 
@@ -172,6 +179,8 @@ Först spelade jag mot en utlänning. Det var ganska jämnt men han vann till sl
 
 ## Sida 3
 
+![Original](derived/page-03.webp)
+
 **Transkription:**
 
 Hej.
@@ -216,6 +225,8 @@ oppat. Det enda dumma med det här är ju faktiskt att det tar så långt tid in
 ret tar slut och det är ju det man strävar efter när man skriver. Att papperet ska ta slut
 
 ## Sida 4
+
+![Original](derived/page-04.webp)
 
 **Transkription:**
 
@@ -275,6 +286,8 @@ egen farmor och farfar.samt din fars fester.Vänta ej så länge med att bestäm
 Hejdå US
 
 ## Sida 5
+
+![Original](derived/page-05.webp)
 
 **Transkription:**
 
@@ -349,19 +362,7 @@ Med brevet följer dessutom två ark med en samling tändsticksaskar och askomsl
 
 # Iakttagelser
 
-- Brevet fungerar nästan som en dagbok. Det har skrivits i många omgångar under flera veckor och Urban noterar ofta klockslag, datum och vad som just hänt.
-
 - Det egna rummet i källaren är en tydlig förändring. Anita har flyttat till Boden och Urban har tagit över utrymmet. Flera av brevets sena skrivpass sker där.
-
-- Lars Tossman får här en betydligt tydligare personlighet än vid tidigare omnämnanden. Han framstår som en nära kompis som Urban tillbringar mycket tid med i skolan och på fritiden. Deras umgänge präglas av tävling, retande och humor.
-
-- Birgitta J:s gästinlägg ger ännu ett exempel på hur Urbans brev ibland blir gemensamma sociala föremål. Hon sitter hemma hos Urban och skriver direkt till Ulf, samtidigt som hon berättar att hon själv skriver till Birgitta S.
-
-- Brevet ger en detaljerad bild av livet på Strömbacka: lektioner, prov, lärare, skolk, gymnastik, klasskamrater, vattenkrig och olika skolidrotter blandas med Urbans kommentarer om undervisningen.
-
-- Cyklingen har gått från enbart tävling till mer organiserad träning. ÖCK diskuterar fortsatt träning och Svenska Cykelförbundet skickar träningsprogram. Urban börjar även cykla på rulle när utomhussäsongen är över.
-
-- Urbans far Rune förekommer i vardagliga situationer, både genom arbetet på Piteå-Tidningen och genom att han tittar ner till Urban i källarrummet och följer med på en längre cykeltur.
 
 - Brevet innehåller många tidsmarkörer från 1978: Sparks, Albert och Herbert, TV-pucken, Ulf Lundell, Jack Higgins, Rosa pantern, skivband, skolbio och olika sportaktiviteter.
 
@@ -369,13 +370,7 @@ Med brevet följer dessutom två ark med en samling tändsticksaskar och askomsl
 
 - Urban kommenterar själv språk och skrivande, bland annat skillnaden mellan "mej/dej/sej" och "mig/dig/sig" inför ett svenskprov. Det ger en intressant glimt av både skolundervisningen och hans eget sätt att skriva.
 
-- Kuvertet är ovanligt genomarbetat. Fotografiet av Ulf, den färgglada ramen, "Dyster? Vem?", absurda historier och andra dekorationer gör kuvertets baksida till ett eget collage och en del av brevets humor.
-
 - Utformningen kring Ulf-fotot och texten "Dyster? Vem?" för tankarna till MAD och Alfred E. Neumans klassiska "What, me worry?". Det framstår som en egen lekfull variant snarare än en direkt kopia.
-
-- De två arken med tändsticksaskar visar att brevet även fungerat som ett sätt att utbyta samlarföremål. Flera askar har cykelmotiv eller cykelanknytning, vilket passar väl in i Urbans stora cykelintresse.
-
-- Brevet avslutas med en konkret önskan om att träffa Ulf under jullovet. Bakom all humor finns därmed också det återkommande syftet med korrespondensen: att hålla kontakten trots det stora geografiska avståndet.
 
 # Personer
 
